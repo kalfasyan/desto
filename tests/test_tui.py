@@ -381,6 +381,16 @@ def test_redis_events_notify_and_refresh(service):
     run(service, scenario)
 
 
+def test_refresh_after_sessions_pane_removed_is_ignored(service):
+    async def scenario(app, pilot):
+        # Interval timers can fire during shutdown, after the widgets are gone.
+        await app.query_one("#sessions-pane").remove()
+        app.refresh_sessions()
+        app.tick()
+
+    run(service, scenario)
+
+
 def test_meter_colors_by_load():
     assert meter("CPU", 10).spans[1].style == "green"
     assert meter("CPU", 70).spans[1].style == "yellow"

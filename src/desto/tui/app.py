@@ -101,7 +101,12 @@ class DestoApp(App):
             self.refresh_sessions()
 
     def refresh_sessions(self) -> None:
-        self.query_one(SessionsPane).refresh_sessions()
+        try:
+            pane = self.query_one(SessionsPane)
+        except NoMatches:
+            # Like tick(), the interval timer can fire during shutdown after the pane is gone.
+            return
+        pane.refresh_sessions()
 
     @work(thread=True, exclusive=True, group="scheduler")
     def run_overdue_jobs(self) -> None:
