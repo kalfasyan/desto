@@ -23,7 +23,7 @@ ghp-import==2.1.0
     # via mkdocs
 griffelib==2.4.1
     # via mkdocstrings-python
-idna==3.20
+idna==3.21
     # via requests
 jinja2==3.1.6
     # via
