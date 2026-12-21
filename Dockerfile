@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13-debian-slim@sha256:8b48445a9a356d395bc87d0cc15d6a65e91e67424562f6de9fdcd6205ac3f040 AS build
+FROM ghcr.io/astral-sh/uv:0.14-debian-slim@sha256:0b87012c8205662b20c0bd21ac93d06455e7b1d44a2c9a07ff41c02c397ce7c8 AS build
 
 SHELL ["sh", "-exc"]
 
