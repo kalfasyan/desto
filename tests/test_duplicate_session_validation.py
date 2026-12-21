@@ -2,6 +2,7 @@
 """Unit tests for duplicate session validation."""
 
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -61,9 +62,7 @@ class TestDuplicateSessionValidation:
 
                     return tmux_manager
 
-    @pytest.mark.skipif(
-        not subprocess.run(["tmux", "-V"], capture_output=True).returncode == 0, reason="tmux not available"
-    )
+    @pytest.mark.skipif(shutil.which("tmux") is None, reason="tmux not available")
     def test_duplicate_session_validation(self, tmux_manager, temp_dirs):
         """Test that duplicate session validation prevents creating sessions with same name."""
         session_name = "test_duplicate_session"
@@ -108,9 +107,7 @@ class TestDuplicateSessionValidation:
                 except Exception:
                     pass
 
-    @pytest.mark.skipif(
-        not subprocess.run(["tmux", "-V"], capture_output=True).returncode == 0, reason="tmux not available"
-    )
+    @pytest.mark.skipif(shutil.which("tmux") is None, reason="tmux not available")
     def test_duplicate_session_validation_with_chain(self, tmux_manager, temp_dirs):
         """Test that duplicate session validation works with chained scripts."""
         session_name = "test_chain_duplicate"

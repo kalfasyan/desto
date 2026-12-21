@@ -10,6 +10,8 @@ import subprocess
 import sys
 from datetime import datetime
 
+_run = subprocess.run
+
 
 def main(argv=None) -> int:
     """Run the given occurrence if the schedule is still active. Returns a process exit code."""
@@ -53,14 +55,14 @@ def main(argv=None) -> int:
     manager.arm(schedule, following)
 
     previous = schedule.get("last_session_name")
-    if previous and subprocess.run(["tmux", "has-session", "-t", f"={previous}"], capture_output=True).returncode == 0:
+    if previous and _run(["tmux", "has-session", "-t", f"={previous}"], capture_output=True).returncode == 0:
         print(f"Skipping run {argv[1]}: previous run '{previous}' is still active")
         manager.record_run(schedule_id, "skipped: previous run still active")
         return 0
 
     session_name = occurrence_session_name(schedule["session_name"], occurrence)
     env = {**os.environ, "DESTO_LOGS_DIR": schedule["log_dir"]}
-    result = subprocess.run(
+    result = _run(
         [sys.executable, "-m", "desto.hooks.start_scheduled_session", session_name, schedule["command"]], env=env
     )
     manager.record_run(

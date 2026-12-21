@@ -3,7 +3,7 @@ name = "desto"
 dynamic = ["version"]
 description = "tmux session manager"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "loguru>=0.7.3",
     "nicegui>=2.16.1,<5",
@@ -23,6 +23,7 @@ Issues = "https://github.com/kalfasyan/desto/issues"
 
 [project.optional-dependencies]
 dev = [
+    "httpx>=0.27.0",
     "ruff>=0.1.0",
     "pre-commit>=4.2.0",
     "pytest>=8.3.5",

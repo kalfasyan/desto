@@ -184,7 +184,7 @@ class TestRunRecurringHook:
             calls.launched.append((cmd, kwargs.get("env", {})))
             return subprocess.CompletedProcess(cmd, 0)
 
-        monkeypatch.setattr(run_recurring.subprocess, "run", fake_run)
+        monkeypatch.setattr(run_recurring, "_run", fake_run)
         monkeypatch.setattr("desto.core.recurring.AtJobManager", lambda *a, **k: at_jobs)
         return calls
 
