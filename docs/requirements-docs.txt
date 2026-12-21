@@ -2,7 +2,7 @@
 #    uv export --frozen --only-group docs --no-hashes --format requirements-txt -o docs/requirements-docs.txt
 babel==2.19.0
     # via mkdocs-material
-backrefs==8.3.1
+backrefs==8.3.2
     # via mkdocs-material
 beautifulsoup4==4.15.0
     # via mkdocs-htmlproofer-plugin
