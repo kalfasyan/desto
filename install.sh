@@ -98,11 +98,34 @@ install_packages() {
     start_service atd
 }
 
+# Pinned uv installer release and SHA-256 checksum (update together when bumping uv).
+UV_VERSION="0.14.0"
+UV_INSTALLER_SHA256="1cf969be5fcc047c827961e3d01261692caa370a456a3c422cdb1e8baed247f3"
+
+verify_sha256() {
+    file=$1
+    expected=$2
+    if has sha256sum; then
+        actual=$(sha256sum "$file" | awk '{print $1}')
+    elif has shasum; then
+        actual=$(shasum -a 256 "$file" | awk '{print $1}')
+    else
+        die "sha256sum or shasum is required to verify the uv installer checksum"
+    fi
+    [ "$actual" = "$expected" ] || die "uv installer SHA-256 mismatch (expected $expected, got $actual)"
+}
+
 install_desto() {
     if ! has uv; then
         has curl || die "curl is needed to install uv"
-        say "Installing uv"
-        curl -LsSf https://astral.sh/uv/install.sh | sh
+        say "Installing uv ${UV_VERSION}"
+        installer=$(mktemp)
+        trap 'rm -f "$installer"' EXIT
+        curl -LsSf "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-installer.sh" -o "$installer"
+        verify_sha256 "$installer" "$UV_INSTALLER_SHA256"
+        sh "$installer"
+        rm -f "$installer"
+        trap - EXIT
         PATH="$HOME/.local/bin:$PATH"
         has uv || die "uv was installed but is not on PATH; open a new terminal and run this script again"
     fi
